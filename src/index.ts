@@ -1,9 +1,25 @@
 import { execSync } from "child_process";
 import { writeFile } from "fs/promises";
-import type { NodePlopAPI as Plop } from "node-plop";
+import type { CustomActionConfig, NodePlopAPI } from "node-plop";
 import { resolve } from "path";
 
-export default function PlopPackageAction(plop: Plop) {
+export interface PackageActionConfig extends CustomActionConfig<"package"> {
+  destination: string;
+  dependencies: string[];
+  devDependencies: string[];
+  devEngines: {
+    runtime: {
+      name: string;
+      version?: string;
+    };
+    packageManager: {
+      name: string;
+      version?: string;
+    };
+  };
+}
+
+export default function PlopPackageAction(plop: NodePlopAPI) {
   plop.setDefaultInclude({ actionTypes: true });
   plop.setActionType(
     "package",

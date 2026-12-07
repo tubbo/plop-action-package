@@ -1,6 +1,6 @@
 {
   "name": "plop-action-package",
-  "description": "A PlopJS action that generates a `package.json` file and installs dependencies",
+  "description": "A PlopJS action that generates a `package.json` file and installs dependencies.",
   "version": "0.0.1",
   "type": "module",
   "devEngines": {
@@ -26,12 +26,16 @@
   ],
   "scripts": {
     "build": "unbuild",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "release": "auto shipit"
   },
   "devDependencies": {
+    "@auto-it/magic-zero": "^11.3.6",
     "@nubjs/types": ">=0.4.13 <=0.9.6",
     "@types/node": "^26",
     "@typescript/typescript6": "^6.0.2",
+    "auto": "^11.3.6",
+    "inquirer": "^14.3.2",
     "tsup": "^9.0.0",
     "typescript": "^7",
     "unbuild": "^3.6.1"
@@ -39,5 +43,42 @@
   "dependencies": {
     "node-plop": "^0.32.3",
     "plop": "^4.0.5"
+  },
+  "repository": "github:tubbo/plop-action-package",
+  "author": "Tom Scott <tubbo@psychedeli.ca>",
+  "auto": {
+    "plugins": [
+      "magic-zero",
+      "npm",
+      "all-contributors",
+      "first-time-contributor",
+      "released"
+    ],
+    "labels": [
+      {
+        "name": "breaking",
+        "changelogTitle": "💥 Breaking Change",
+        "description": "Backwards-incompatible updates",
+        "releaseType": "major",
+        "color": "#C5000B",
+        "overwrite": true
+      },
+      {
+        "name": "enhancement",
+        "changelogTitle": "🚀 Enhancement",
+        "description": "New features and enhancements",
+        "releaseType": "minor",
+        "color": "#F1A60E",
+        "overwrite": true
+      },
+      {
+        "name": "bug",
+        "changelogTitle": "🐛 Bug Fix",
+        "description": "Bug fixes and improvements",
+        "releaseType": "patch",
+        "color": "#870048",
+        "overwrite": true
+      }
+    ]
   }
 }
