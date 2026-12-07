@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/aube-action@v1
+        with:
+          run-install: true
+          cache: true
       - run: aube run --no-install build
       - uses: actions/upload-artifact@v7
         with:
@@ -25,6 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/aube-action@v1
+        with:
+          run-install: true
+          cache: true
       - uses: actions/download-artifact@v7
         with:
           path: dist
