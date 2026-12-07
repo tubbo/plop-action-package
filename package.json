@@ -1,7 +1,7 @@
 {
   "name": "plop-action-package",
   "description": "A PlopJS action that generates a `package.json` file and installs dependencies.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "devEngines": {
     "packageManager": {
